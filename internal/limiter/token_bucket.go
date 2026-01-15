@@ -8,7 +8,7 @@ import (
 type TokenBucket struct {
 	capacity   int
 	tokens     float64
-	refillRate float64 // tokens per second
+	refillRate float64
 	lastRefill time.Time
 	mu         sync.Mutex
 }
@@ -22,7 +22,8 @@ func NewTokenBucket(capacity int, refillRate float64) *TokenBucket {
 	}
 }
 
-func (tb *TokenBucket) Allow() bool {
+// key is unused for now (single-bucket implementation)
+func (tb *TokenBucket) Allow(key string) bool {
 	tb.mu.Lock()
 	defer tb.mu.Unlock()
 
