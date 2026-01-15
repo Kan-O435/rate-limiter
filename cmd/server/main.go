@@ -8,10 +8,16 @@ import (
 )
 
 func main() {
-	bucket := limiter.NewTokenBucket(5, 1) // capacity=5, refill=1/sec
+	var rateLimiter limiter.Limiter
+	rateLimiter = limiter.NewTokenBucket(5, 1)
 
 	http.HandleFunc("/api/request", func(w http.ResponseWriter, r *http.Request) {
-		if !bucket.Allow() {
+		clientID := r.Header.Get("X-Client-ID")
+		if clientID == "" {
+			clientID = "default"
+		}
+
+		if !rateLimiter.Allow(clientID) {
 			w.WriteHeader(http.StatusTooManyRequests)
 			w.Write([]byte("rate limit exceeded"))
 			return
