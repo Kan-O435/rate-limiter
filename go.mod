@@ -1,3 +1,3 @@
-module github.com/yourname/distributed-rate-limiter
+module github.com/Kan-O435/distributed-rate-limiter
 
 go 1.25.5
